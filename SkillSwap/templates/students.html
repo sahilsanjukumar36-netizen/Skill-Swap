@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Find Skill Partners</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>SkillSwap</h2>
+        <a href="/">Home</a>
+    </nav>
+
+    <section class="skills">
+
+        <h1>Find Your Skill Partner</h1>
+        <p>Connect with students and exchange knowledge!</p>
+
+        {% for student in students %}
+
+        <div class="card">
+
+            <h2>{{ student['name'] }}</h2>
+
+            <p>Can Teach: {{ student['teach'] }}</p>
+
+            <p>Wants to Learn: {{ student['learn'] }}</p>
+
+            <form action="/send-request" method="POST">
+
+                <label>Select your profile:</label>
+
+                <select name="sender_id" required>
+                    {% for person in all_students %}
+                    <option value="{{ person['id'] }}">
+                        {{ person['name'] }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <input type="hidden" name="receiver_id" value="{{ student['id'] }}">
+
+                <button type="submit">
+                    Send Exchange Request
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}

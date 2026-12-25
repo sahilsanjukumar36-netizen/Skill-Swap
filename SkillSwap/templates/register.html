@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Register - SkillSwap</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>SkillSwap</h2>
+        <a href="/">Home</a>
+    </nav>
+
+    <section class="hero">
+        <h1>Join SkillSwap!</h1>
+        <p>Create your student account</p>
+
+        <form action="/register" method="POST" style="max-width:400px;margin:auto;">
+
+            <input type="text" name="name" placeholder="Your Name" required>
+
+            <input type="email" name="email" placeholder="Your Email" required>
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Create a password" required minlength="8">
+
+            <input type="text" name="college" placeholder="College Name" required>
+
+            <input type="text" name="teach" placeholder="Skill You Can Teach" required>
+
+            <input type="text" name="learn" placeholder="Skill You Want to Learn" required>
+
+            <button type="submit">Register Now</button>
+        </form>
+    </section>
+
+</body>
+
+</html>

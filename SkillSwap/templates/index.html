@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap - Exchange Skills</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>SkillSwap</h2>
+        <div>
+            <a href="/">Home</a>
+            <a href="#skills">Explore Skills</a>
+            <a href="#about">About</a>
+            <a href="#join">Join Us</a>
+        </div>
+        <button onclick="location.href='/register'">
+            Get Started
+        </button>
+    </nav>
+
+    <section class="hero">
+        <h1>Exchange Skills,<br>Not Money.</h1>
+
+        <p>
+            Learn something new. Teach what you know.
+            Connect with students and grow together.
+        </p>
+
+        <button onclick="location.href='#skills'">
+            Explore Skills
+        </button>
+    </section>
+
+    <section id="skills" class="skills">
+        <h2>Popular Skills</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>💻 Python</h3>
+                <p>Learn programming from fellow students.</p>
+            </div>
+
+            <div class="card">
+                <h3>🎨 Graphic Design</h3>
+                <p>Explore your creative side.</p>
+            </div>
+
+            <div class="card">
+                <h3>🎬 Video Editing</h3>
+                <p>Learn editing skills from peers.</p>
+            </div>
+
+            <div class="card">
+                <h3>🌐 Web Development</h3>
+                <p>Build websites and learn coding.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>Learn Together. Grow Together.</h2>
+        <p>Everyone has a skill worth sharing.</p>
+    </section>
+
+    <section id="join" class="join">
+        <h2>Ready to Exchange Skills?</h2>
+        <p>Join our student learning community.</p>
+        <button onclick="location.href='/register'">
+            Join SkillSwap
+        </button>
+        </button>
+    </section>
+
+    <footer>
+        <p>© 2026 SkillSwap | Exchange Skills, Not Money.</p>
+    </footer>
+
+</body>
+
+</html>

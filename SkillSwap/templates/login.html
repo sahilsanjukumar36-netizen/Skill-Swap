@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>SkillSwap Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <section class="skills">
+
+        <div class="card">
+
+            <h1>Welcome Back! 💜</h1>
+            <p>Login to your SkillSwap account</p>
+
+            <form method="POST">
+
+                <input type="email" name="email" placeholder="Enter your email" required>
+
+                <input type="password" name="password" placeholder="Enter your password" required>
+
+                <button type="submit">
+                    Login
+                </button>
+
+            </form>
+
+            <p>Don't have an account?</p>
+
+            <a href="/register">Register Here</a>
+
+        </div>
+
+    </section>
+
+</body>
+
+</html>

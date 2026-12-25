@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Exchange Requests - SkillSwap</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>SkillSwap</h2>
+        <a href="/dashboard">Dashboard</a>
+    </nav>
+
+    <section class="skills">
+
+        <h1>Skill Exchange Requests</h1>
+        <p>Manage your exchange requests here.</p>
+
+        {% for item in requests %}
+
+        <div class="card">
+
+            <h2>{{ item['sender_name'] }}</h2>
+
+            <p>Wants to exchange skills with
+                {{ item['receiver_name'] }}</p>
+
+            <p>Sender teaches: {{ item['sender_skill'] }}</p>
+
+            <p>Receiver teaches: {{ item['receiver_skill'] }}</p>
+
+            <h3>Status: {{ item['status'] }}</h3>
+
+            {% if item['status'] == 'Pending' %}
+
+            <form action="/update-request/{{ item['id'] }}" method="POST">
+
+                <button name="status" value="Accepted">
+                    Accept
+                </button>
+
+                <button name="status" value="Rejected">
+                    Reject
+                </button>
+
+            </form>
+
+            {% endif %}
+
+        </div>
+
+        {% else %}
+
+        <h3>No exchange requests yet.</h3>
+
+        {% endfor %}
+
+    </section>
+
+</body>
+
+</html>

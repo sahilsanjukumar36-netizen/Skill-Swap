@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>SkillSwap Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>SkillSwap</h2>
+        <a href="/">Home</a>
+    </nav>
+
+    <section class="skills">
+
+        <h1>Student Dashboard</h1>
+        <p>Welcome to your SkillSwap community!</p>
+
+        <div class="card">
+            <h2>📊 Community Overview</h2>
+            <h3>Total Students: {{ total }}</h3>
+            <h3>Available Skill Categories: {{ skill_count }}</h3>
+        </div>
+
+        <h2>👨‍🎓 Registered Students</h2>
+
+        {% for student in students %}
+
+        <div class="card" style="margin:20px auto;
+         max-width:500px;">
+
+            <h2>{{ student['name'] }}</h2>
+
+            <p>College: {{ student['college'] }}</p>
+
+            <p>🎓 Can Teach: {{ student['teach'] }}</p>
+
+            <p>📚 Wants to Learn: {{ student['learn'] }}</p>
+
+            {% if student['id'] in matched_ids %}
+            <h3 style="color:green;">
+                ✅ Skill Match Available
+            </h3>
+            {% else %}
+            <h3>No Match Yet</h3>
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+        <button onclick="location.href='/students'">
+            Explore Skill Matches
+        </button>
+
+    </section>
+
+</body>
+
+</html>
