@@ -3,7 +3,9 @@ import sqlite3
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
-app.secret_key = "skillswap_secret_key"
+import os
+
+app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key")
 
 # Create database
 def create_database():
@@ -39,6 +41,8 @@ def create_database():
         cursor.execute("ALTER TABLE students ADD COLUMN password_hash TEXT")
     conn.commit()
     conn.close()
+    # IMPORTANT: Initialize database when Gunicorn imports app.py
+create_database()
 
 
 # Home page
@@ -314,9 +318,4 @@ def update_request(request_id):
     return redirect('/requests')
 
 if __name__ == '__main__':
-    create_database()
-    app.run(debug=True, use_reloader=False)
-
-if __name__ == '__main__':
-    create_database()
-    app.run(debug=True, use_reloader=False)
+    app.run(debug=False, host="0.0.0.0", port=int(os.environ.get("PORT", 10000)))
